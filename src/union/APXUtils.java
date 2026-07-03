@@ -188,28 +188,30 @@ public class APXUtils {
 		}
 		ArrayList<Coord> ret = new ArrayList<Coord>();
 		ret.add(path.get(0)); // Add 1st element
+       //System.out.printf("pf node: (%d, %d) pf_val: %d\n", path.get(0).x, path.get(0).y, _pf_map[path.get(0).x][path.get(0).y]);
 		for (int i = 1; i < path.size() - 1; i++) {
+            
 			Coord prev = path.get(i - 1);
 			Coord curr = path.get(i);
 			Coord next = path.get(i + 1);
-
+            //System.out.printf("pf node: (%d, %d) pf_val: %d\n", curr.x, curr.y, _pf_map[curr.x][curr.y]);
 			// down
-			if (prev.x == curr.x && curr.x == prev.x && curr.y - prev.y == 1
+			if (prev.x == curr.x && curr.x == next.x && curr.y - prev.y == 1
 					&& next.y - curr.y == 1) {
 				continue;
 			}
 			// up
-			if (prev.x == curr.x && curr.x == prev.x && curr.y - prev.y == -1
+			if (prev.x == curr.x && curr.x == next.x && curr.y - prev.y == -1
 					&& next.y - curr.y == -1) {
 				continue;
 			}
 			// right
-			if (prev.y == curr.y && curr.y == prev.y && curr.x - prev.x == 1
+			if (prev.y == curr.y && curr.y == next.y && curr.x - prev.x == 1
 					&& next.x - curr.x == 1) {
 				continue;
 			}
 			// left
-			if (prev.y == curr.y && curr.y == prev.y && curr.x - prev.x == -1
+			if (prev.y == curr.y && curr.y == next.y && curr.x - prev.x == -1
 					&& next.x - curr.x == -1) {
 				continue;
 			}
