@@ -234,8 +234,11 @@ public class AStar {
 		if (grid[newX][newY] == Constants.FULL_NON_PASSABLE) {
 			return;
 		}
-		if (isDiagonal(newX, newY)) {
-			if (grid[newX][newY] == Constants.DIAGONAL_NON_PASSABLE) {
+        if (grid[newX][newY] == Constants.DIAGONAL_NON_PASSABLE) {
+			return;
+		}
+		if (isDiagonal(x, y)) {
+			if (grid[loc.x][newY] == Constants.DIAGONAL_NON_PASSABLE || grid[newX][loc.y] == Constants.DIAGONAL_NON_PASSABLE) {
 				return;
 			}
 		}
