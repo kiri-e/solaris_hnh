@@ -31,7 +31,7 @@ public class APXUtils {
 	 * Path Finding Section
 	 */
 	public static final int PF_MAP_CELL_FREE = 1;
-	public static final int PF_MAP_CELL_NOT_PASSABLE = 4;
+	public static final int PF_MAP_CELL_NOT_PASSABLE = 2;
 
 	private static int[][] _pf_map; // CoefMap
 	private static int _pf_map_rad = 40; // Radius of map
