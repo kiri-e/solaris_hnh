@@ -211,10 +211,10 @@ public class AStar {
 		addConditional(neighbors, nodeLoc, 0, 1);
 		addConditional(neighbors, nodeLoc, 1, 0);
 		// Diagonal moving
-//		addConditional(neighbors, nodeLoc, 1, 1);
-//		addConditional(neighbors, nodeLoc, -1, -1);
-//		addConditional(neighbors, nodeLoc, -1, 1);
-//		addConditional(neighbors, nodeLoc, 1, -1);
+		addConditional(neighbors, nodeLoc, 1, 1);
+		addConditional(neighbors, nodeLoc, -1, -1);
+		addConditional(neighbors, nodeLoc, -1, 1);
+		addConditional(neighbors, nodeLoc, 1, -1);
 
 		return neighbors;
 	}
