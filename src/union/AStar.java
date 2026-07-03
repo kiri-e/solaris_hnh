@@ -249,27 +249,29 @@ public class AStar {
 	}
 
 	private double pathCostEstimate(Location start, Location goal, Agent agent) {
-		if (agent == null) { // default agent
-			int dx = Math.abs(goal.x - start.x);
-			int dy = Math.abs(goal.y - start.y);
-			double diff = (double) Math.abs(dx - dy);
+        if (agent != null) return 1;
 
-			return typicalCost * (dx + dy);
-		} else {
-			return 1;
-		}
-	}
+        int dx = Math.abs(goal.x - start.x);
+        int dy = Math.abs(goal.y - start.y);
+        int m = Math.min(dx, dy);
+        int M = Math.max(dx, dy);
+
+        // octile distance with per-tile min cost
+        int minTileCost = 5;
+        return minTileCost * (M + (Math.sqrt(2) - 1) * m);
+    }
 
 	private double traverseCost(Node node, Node newNode, Agent agent) {
-		if (agent == null) { // default agent
-			Location loc1 = node.location, loc2 = newNode.location;
-			int dx = Math.abs(loc1.x - loc2.x), dy = Math.abs(loc1.y - loc2.y);
-			return costs[grid[newNode.location.x][newNode.location.y]] + 0.1
-					* (dx + dy - 1);
-		} else {
-			return 1;
-		}
-	}
+        if (agent != null) return 1;
+
+        Location a = node.location, b = newNode.location;
+        int dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+        boolean diagonal = (dx == 1 && dy == 1);
+
+        double stepLen = diagonal ? Math.sqrt(2) : 1.0;
+        int tileVal = grid[b.x][b.y];
+        return costs[tileVal] * stepLen;
+    }
 
 	private Vector solve(Node node) {
 		Vector solution = new Vector();
