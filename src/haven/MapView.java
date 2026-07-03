@@ -1464,7 +1464,15 @@ public class MapView extends Widget implements DTarget, Console.Directory {
 			for (int vx = 0; vx < dim; vx++) {
 				for (int vy = 0; vy < dim; vy++) {
 					int type = map[vx][vy];
-					Color qcolor = type == APXUtils.PF_MAP_CELL_FREE ? Color.green : Color.red;
+                    Color qcolor = Color.magenta;
+                    if(type == -1 /*AStar.Constants.NOTHING*/ ) qcolor = Color.black;
+                    else if(type == 0 /*AStar.Constants.EMPTY*/ ) qcolor = Color.green;
+                    else if(type == /*1*/APXUtils.PF_MAP_CELL_FREE /*TERRAIN*/) qcolor = Color.gray;
+                    else if(type == /*2*/APXUtils.PF_MAP_CELL_NOT_PASSABLE /*AStar.Constants.FULLY_NON_PASSABLE*/ ) qcolor = Color.yellow;
+                    else if(type == 3 /*AStar.Constants.DIAGONAL_NON_PASSABLE*/ ) qcolor = Color.pink;
+                    else if(type == 4 /*AStar.Constants.START*/) qcolor = Color.red;
+                    else if(type == 5/*AStar.Constants.FINISH*/ ) qcolor = Color.blue;
+					
 					qcoord = APXUtils._pf_map2real_stored(new Coord(vx, vy));
 					drawQuad(g, m2s(qcoord.sub(MCache.tileSize.div(2))).add(oc), qcolor);
 				}
